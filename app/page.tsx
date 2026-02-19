@@ -9,6 +9,7 @@ import CharCounter from "@/components/CharCounter";
 import Theme from "@/components/ToggleTheme";
 import SearchFilterList from "@/components/SearchFilterList";
 import Otp from "@/components/OtpInput";
+import Pagination from "@/components/Pagination";
 
 export default function Home() {
   const [activeComponent, setActiveComponent] = useState<string | null>(null);
@@ -31,6 +32,9 @@ export default function Home() {
         </Button>
         <Button onClick={() => setActiveComponent("OTP")}>
           Otp Input
+        </Button>
+        <Button onClick={() => setActiveComponent("Pagination")}>
+          Pagination
         </Button>
       </div>
 
@@ -58,6 +62,7 @@ export default function Home() {
             {activeComponent === "theme" && <Theme />}
             {activeComponent === "search" && <SearchFilterList/>}
             {activeComponent === "OTP" && <Otp/>}
+            {activeComponent === "Pagination" && <Pagination/>}
           </div>
         </div>
       )}
